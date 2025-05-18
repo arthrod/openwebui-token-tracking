@@ -113,8 +113,8 @@ class MistralTrackedPipe(BaseTrackedPipe):
         def generate_stream():
             try:
                 response = requests.post(
-                    self.url, json=payload, headers=headers, stream=True
-                )
+                    self.url, json=payload, headers=headers, stream=True, 
+                timeout=60)
                 response.raise_for_status()
 
                 for line in response.iter_lines():
@@ -170,7 +170,7 @@ class MistralTrackedPipe(BaseTrackedPipe):
         tokens = TokenCount()
 
         try:
-            response = requests.post(self.url, json=payload, headers=headers)
+            response = requests.post(self.url, json=payload, headers=headers, timeout=60)
             data = self._handle_response(response)
 
             tokens.prompt_tokens = data["usage"]["prompt_tokens"]

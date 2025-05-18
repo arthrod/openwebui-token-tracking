@@ -221,7 +221,7 @@ class AnthropicTrackedPipe(BaseTrackedPipe):
             }
         else:
             url = image_data["image_url"]["url"]
-            response = requests.head(url, allow_redirects=True)
+            response = requests.head(url, allow_redirects=True, timeout=60)
             content_length = int(response.headers.get("content-length", 0))
             if content_length > self.MAX_IMAGE_SIZE:
                 raise ValueError(
